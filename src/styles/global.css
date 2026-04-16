@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* 1. CONFIGURATION DES VARIABLES */
+:root {
+  --gold: #c5a059;
+  --ebony: #1a1a1a;
+  --ocre: #a66d4f;
+  --ivory: #f9f7f2;
+}
+
+/* 2. RÉGLAGES DE BASE */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ebony);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. COUCHE COMPOSANTS (LOGIQUE TAILWIND) */
+@layer components {
+  /* Liens de Navigation */
+  .nav-link {
+    @apply text-[10px] uppercase transition-colors duration-300;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+/* Bouton avec reflet doré */
+.btn-gold-glow {
+  @apply relative overflow-hidden transition-all duration-500;
+}
+
+.btn-gold-glow::after {
+  content: "";
+  @apply absolute top-[-50%] left-[-50%] w-[200%] h-[200%] pointer-events-none;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(197, 160, 89, 0.3),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: 0.8s;
+  cursor: pointer;
+}
+
+.btn-gold-glow:hover::after {
+  left: 100%;
+}
+
+/* 4. ANIMATIONS & REVEAL */
+
+/* Marquee Infini */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+/* Effet d'apparition au scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Zoom "Ken Burns" pour les images Hero */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 20s infinite alternate;
+}
